@@ -49,7 +49,7 @@ npm run dev --prefix client
 
 Open `http://localhost:3000`. The migration creates the PostgreSQL tables and indexes. Existing MongoDB records are not automatically copied; export and migrate those separately before retiring the old database.
 
-To enable GitHub account connection and write-back, create a GitHub OAuth App with the callback URL above. The app requests `public_repo` access, encrypts each user's token in PostgreSQL, and commits to public repositories where that account can push. Keep the OAuth secret, database URL, JWT secret, and token encryption key private. In production, serve the API over HTTPS so session cookies are secure.
+To enable GitHub account connection and write-back, create a GitHub OAuth App with the callback URL above. The app requests `public_repo` access, encrypts each user's token in PostgreSQL, and commits to public repositories where that account can push. Keep the OAuth secret, database URL, JWT secret, and token encryption key private. In production behind the included Vercel `/api` proxy, set `GITHUB_CALLBACK_URL` to `https://your-app.vercel.app/api/github/callback` and register that exact URL in the OAuth App. The same-origin proxy keeps session cookies available during the OAuth callback.
 
 ## Complete user workflow
 
