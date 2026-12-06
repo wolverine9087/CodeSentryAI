@@ -1,0 +1,4 @@
+**/node_modules/
+**/.next/
+client/next-env.d.ts
+next-env.d.ts

@@ -3,5 +3,7 @@ node_modules/
 .env.*
 !.env.example
 dist/
+.next/
+*.tsbuildinfo
 coverage/
 .DS_Store
